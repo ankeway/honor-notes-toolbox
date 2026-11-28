@@ -52,7 +52,7 @@
 **方式二：源码运行**
 
 ```bash
-git clone https://github.com/<你的用户名>/honor-notes-toolbox.git
+git clone https://github.com/ankeway/honor-notes-toolbox.git
 cd honor-notes-toolbox
 pip install -r requirements.txt
 python honor_toolbox.py
@@ -110,4 +110,4 @@ honor-notes-toolbox/
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 honor-notes-toolbox contributors
+[MIT](LICENSE) © 2026 ankeway
