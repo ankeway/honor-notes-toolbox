@@ -35,7 +35,7 @@ def load_config():
         c = json.loads(CONFIG.read_text(encoding="utf-8"))
     except Exception:
         c = {}
-    c.setdefault("vault", "")
+    c.setdefault("vault", r"D:\厚重中医知识库\厚重中医知识库")
     c.setdefault("subdir", "荣耀笔记导入")
     c.setdefault("incremental", True)
     c.setdefault("out_dir", str(Path.home() / "Documents" / "荣耀笔记导出"))
@@ -175,11 +175,9 @@ class App:
         self.status = tk.StringVar(value="就绪")
         ttk.Label(root, textvariable=self.status, anchor="w", padding=(12, 0, 12, 4)).pack(fill="x")
         ttk.Label(root, foreground="#888", justify="left", padding=(12, 0, 12, 6), wraplength=980,
-                  text="免责声明：本工具仅用于个人笔记数据的同步、备份与导出。它通过荣耀笔记客户端自带的调试接口读取和写入您自己的数据，"
-                       "不修改、不篡改、不反编译荣耀笔记客户端的任何程序代码与文件；请遵守相关法律法规，妥善保管导出的个人数据。").pack(fill="x")
+                  text="免责声明：本工具仅用于个人笔记数据的同步、备份与导出，不修改荣耀笔记客户端的任何程序与文件；请遵守相关法律法规，妥善保管个人数据。").pack(fill="x")
         self.root.after(150, self.pump)
-        self.emit("免责声明：本工具仅用于个人数据的同步/备份/导出，通过客户端自带调试接口读写，"
-                  "不修改、不篡改荣耀笔记客户端的任何代码与文件。")
+        self.emit("免责声明：本工具仅用于个人数据的同步/备份/导出，不修改荣耀笔记客户端的任何程序与文件。")
 
     # ---------- 界面构建 ----------
     def build_sync(self, f):
