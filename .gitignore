@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller 打包产物
+build/
+dist/
+dist_v*/
+*.spec
+
+# 测试/临时文件
+_test_*
+*.log
+docs/screenshot.png
+
+# 系统文件
+Thumbs.db
+.DS_Store
