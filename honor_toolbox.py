@@ -35,7 +35,7 @@ def load_config():
         c = json.loads(CONFIG.read_text(encoding="utf-8"))
     except Exception:
         c = {}
-    c.setdefault("vault", r"D:\厚重中医知识库\厚重中医知识库")
+    c.setdefault("vault", "")
     c.setdefault("subdir", "荣耀笔记导入")
     c.setdefault("incremental", True)
     c.setdefault("out_dir", str(Path.home() / "Documents" / "荣耀笔记导出"))
