@@ -381,16 +381,18 @@ def attach_suits() -> CDP:
             for p in pages:
                 if "app-suits" in p.get("url", ""):
                     c = CDP(p["webSocketDebuggerUrl"])
-                    # 点击左侧“笔记”入口，让笔记模型初始化
-                    c.eval('(()=>{const e=[...document.querySelectorAll("*")].find(x=>x.title==="笔记");'
-                           'if(e&&!document.body.innerText.includes("全部笔记")) e.click(); return true})()')
+                    # 点击左侧笔记入口（老版 title=笔记，新版 title=荣耀笔记），让笔记模型初始化
+                    c.eval('(()=>{if(document.body&&document.body.innerText.includes("全部笔记"))return true;'
+                           'const e=[...document.querySelectorAll("*")].find('
+                           'x=>x.title==="笔记"||x.title==="荣耀笔记");'
+                           'if(e)e.click();return true})()')
                     for _ in range(20):
                         v = c.eval('document.body.innerText.includes("全部笔记")')
                         if v:
                             return c
                         time.sleep(0.5)
                     c.close()
-                    raise RuntimeError("笔记界面未加载")
+                    raise RuntimeError("笔记界面未加载（请确认已登录并能看到侧边栏）")
         except RuntimeError:
             raise
         except Exception:
