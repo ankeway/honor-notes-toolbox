@@ -125,7 +125,7 @@ class App:
         self.lan_srv = None
         self.lan_cli = None
         self.folder_paths: list[str] = []
-        root.title("荣耀笔记工具箱 — Obsidian 同步 / PDF·Word 导出")
+        root.title("荣耀笔记工具箱 v1.1 — Obsidian 同步 / PDF·Word 导出")
         root.geometry("1040x760")
         root.minsize(860, 640)
         root.protocol("WM_DELETE_WINDOW", self.on_close)
@@ -140,6 +140,7 @@ class App:
         top = ttk.Frame(root, padding=(12, 10, 12, 0))
         top.pack(fill="x")
         ttk.Label(top, text="荣耀笔记工具箱", font=("Microsoft YaHei", 14, "bold")).pack(side="left")
+        ttk.Label(top, text="v1.1", font=("Microsoft YaHei", 9), foreground="#888").pack(side="left", padx=(6, 0), pady=(6, 0))
         self.env = tk.StringVar(value="正在检测荣耀笔记客户端...")
         ttk.Label(top, textvariable=self.env, foreground="#555").pack(side="right")
         self.root.after(100, self.detect)
